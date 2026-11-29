@@ -18,3 +18,7 @@ jobs:
           persist-credentials: false
       - name: Lint the specification
         run: npx --yes @redocly/cli@2.78.0 lint openapi.yaml
+      - name: Check the Power Platform definition is up to date
+        run: |
+          python3 power-platform/build.py
+          git diff --exit-code power-platform/apiDefinition.swagger.json

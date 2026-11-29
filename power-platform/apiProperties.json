@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "api_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "API Key",
+          "description": "Your ZeroBounce API key, from the API section of your ZeroBounce dashboard.",
+          "tooltip": "Provide your ZeroBounce API key",
+          "constraints": {
+            "tabIndex": 2,
+            "clearText": false,
+            "required": "true"
+          }
+        }
+      }
+    },
+    "iconBrandColor": "#171E25",
+    "capabilities": [],
+    "publisher": "ZeroBounce",
+    "stackOwner": "ZeroBounce"
+  }
+}

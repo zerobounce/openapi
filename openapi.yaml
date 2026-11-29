@@ -2944,6 +2944,28 @@ components:
         domain_registrant_company_name:
           type: string
           description: 'With `domain_info`: the company, `Registrant info not found` or `unchecked`.'
+        domain_detected_services:
+          type: object
+          nullable: true
+          description: 'With `domain_info`: services and integrations detected on the domain; null when none.'
+          properties:
+            integrations:
+              type: array
+              items:
+                $ref: '#/components/schemas/DetectedService'
+            services:
+              type: array
+              items:
+                $ref: '#/components/schemas/DetectedService'
+    DetectedService:
+      type: object
+      properties:
+        name:
+          type: string
+        key:
+          type: string
+        category:
+          type: string
     ValidateBatchRequest:
       type: object
       required: [api_key, email_batch]

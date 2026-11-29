@@ -1,0 +1,908 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "ZeroBounce",
+    "description": "ZeroBounce validates email addresses so you send only to safe ones. Check an address, get its AI score and activity data, find a person's email address or a domain's address format, and check your credits and usage.",
+    "version": "1.0",
+    "contact": {
+      "name": "ZeroBounce Integrations",
+      "url": "https://www.zerobounce.net/docs/",
+      "email": "integrations@zerobounce.net"
+    }
+  },
+  "host": "api.zerobounce.net",
+  "basePath": "/v2",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/getcredits": {
+      "get": {
+        "operationId": "GetCredits",
+        "summary": "Get credit balance",
+        "description": "Returns the number of credits left on the account. A value of -1 means the API key is invalid.",
+        "x-ms-visibility": "important",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "Credits": {
+                  "type": "string",
+                  "title": "Credits",
+                  "description": "Credits left on the account, as a whole number. -1 means the API key is invalid."
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed."
+          }
+        }
+      }
+    },
+    "/getapiusage": {
+      "get": {
+        "operationId": "GetApiUsage",
+        "summary": "Get usage",
+        "description": "Returns how many validations the account ran in a date range, counted by status and sub-status.",
+        "x-ms-visibility": "advanced",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Start Date",
+            "description": "The first day of the period, as YYYY-MM-DD.",
+            "x-ms-visibility": "important",
+            "format": "date"
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "End Date",
+            "description": "The last day of the period, as YYYY-MM-DD.",
+            "x-ms-visibility": "important",
+            "format": "date"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "integer",
+                  "title": "Total",
+                  "description": "All validations in the period.",
+                  "format": "int32"
+                },
+                "status_valid": {
+                  "type": "integer",
+                  "title": "Valid",
+                  "description": "Validations with the status valid.",
+                  "format": "int32"
+                },
+                "status_invalid": {
+                  "type": "integer",
+                  "title": "Invalid",
+                  "description": "Validations with the status invalid.",
+                  "format": "int32"
+                },
+                "status_catch_all": {
+                  "type": "integer",
+                  "title": "Catch-All",
+                  "description": "Validations with the status catch-all.",
+                  "format": "int32"
+                },
+                "status_do_not_mail": {
+                  "type": "integer",
+                  "title": "Do Not Mail",
+                  "description": "Validations with the status do_not_mail.",
+                  "format": "int32"
+                },
+                "status_spamtrap": {
+                  "type": "integer",
+                  "title": "Spamtrap",
+                  "description": "Validations with the status spamtrap.",
+                  "format": "int32"
+                },
+                "status_unknown": {
+                  "type": "integer",
+                  "title": "Unknown",
+                  "description": "Validations with the status unknown.",
+                  "format": "int32"
+                },
+                "sub_status_toxic": {
+                  "type": "integer",
+                  "title": "Toxic",
+                  "description": "Validations with the sub-status toxic.",
+                  "format": "int32"
+                },
+                "sub_status_disposable": {
+                  "type": "integer",
+                  "title": "Disposable",
+                  "description": "Validations with the sub-status disposable.",
+                  "format": "int32"
+                },
+                "sub_status_role_based": {
+                  "type": "integer",
+                  "title": "Role Based",
+                  "description": "Validations with the sub-status role_based.",
+                  "format": "int32"
+                },
+                "sub_status_possible_trap": {
+                  "type": "integer",
+                  "title": "Possible Trap",
+                  "description": "Validations with the sub-status possible_trap.",
+                  "format": "int32"
+                },
+                "sub_status_global_suppression": {
+                  "type": "integer",
+                  "title": "Global Suppression",
+                  "description": "Validations with the sub-status global_suppression.",
+                  "format": "int32"
+                },
+                "sub_status_timeout_exceeded": {
+                  "type": "integer",
+                  "title": "Timeout Exceeded",
+                  "description": "Validations with the sub-status timeout_exceeded.",
+                  "format": "int32"
+                },
+                "sub_status_mail_server_temporary_error": {
+                  "type": "integer",
+                  "title": "Mail Server Temporary Error",
+                  "description": "Validations with the sub-status mail_server_temporary_error.",
+                  "format": "int32"
+                },
+                "sub_status_mail_server_did_not_respond": {
+                  "type": "integer",
+                  "title": "Mail Server Did Not Respond",
+                  "description": "Validations with the sub-status mail_server_did_not_respond.",
+                  "format": "int32"
+                },
+                "sub_status_greylisted": {
+                  "type": "integer",
+                  "title": "Greylisted",
+                  "description": "Validations with the sub-status greylisted.",
+                  "format": "int32"
+                },
+                "sub_status_antispam_system": {
+                  "type": "integer",
+                  "title": "Antispam System",
+                  "description": "Validations with the sub-status antispam_system.",
+                  "format": "int32"
+                },
+                "sub_status_does_not_accept_mail": {
+                  "type": "integer",
+                  "title": "Does Not Accept Mail",
+                  "description": "Validations with the sub-status does_not_accept_mail.",
+                  "format": "int32"
+                },
+                "sub_status_exception_occurred": {
+                  "type": "integer",
+                  "title": "Exception Occurred",
+                  "description": "Validations with the sub-status exception_occurred.",
+                  "format": "int32"
+                },
+                "sub_status_failed_syntax_check": {
+                  "type": "integer",
+                  "title": "Failed Syntax Check",
+                  "description": "Validations with the sub-status failed_syntax_check.",
+                  "format": "int32"
+                },
+                "sub_status_mailbox_not_found": {
+                  "type": "integer",
+                  "title": "Mailbox Not Found",
+                  "description": "Validations with the sub-status mailbox_not_found.",
+                  "format": "int32"
+                },
+                "sub_status_unroutable_ip_address": {
+                  "type": "integer",
+                  "title": "Unroutable IP Address",
+                  "description": "Validations with the sub-status unroutable_ip_address.",
+                  "format": "int32"
+                },
+                "sub_status_possible_typo": {
+                  "type": "integer",
+                  "title": "Possible Typo",
+                  "description": "Validations with the sub-status possible_typo.",
+                  "format": "int32"
+                },
+                "sub_status_no_dns_entries": {
+                  "type": "integer",
+                  "title": "No DNS Entries",
+                  "description": "Validations with the sub-status no_dns_entries.",
+                  "format": "int32"
+                },
+                "sub_status_role_based_catch_all": {
+                  "type": "integer",
+                  "title": "Role Based Catch-All",
+                  "description": "Validations with the sub-status role_based_catch_all.",
+                  "format": "int32"
+                },
+                "sub_status_mailbox_quota_exceeded": {
+                  "type": "integer",
+                  "title": "Mailbox Quota Exceeded",
+                  "description": "Validations with the sub-status mailbox_quota_exceeded.",
+                  "format": "int32"
+                },
+                "sub_status_forcible_disconnect": {
+                  "type": "integer",
+                  "title": "Forcible Disconnect",
+                  "description": "Validations with the sub-status forcible_disconnect.",
+                  "format": "int32"
+                },
+                "sub_status_failed_smtp_connection": {
+                  "type": "integer",
+                  "title": "Failed SMTP Connection",
+                  "description": "Validations with the sub-status failed_smtp_connection.",
+                  "format": "int32"
+                },
+                "sub_status_leading_period_removed": {
+                  "type": "integer",
+                  "title": "Leading Period Removed",
+                  "description": "Validations with the sub-status leading_period_removed.",
+                  "format": "int32"
+                },
+                "sub_status_alias_address": {
+                  "type": "integer",
+                  "title": "Alias Address",
+                  "description": "Validations with the sub-status alias_address.",
+                  "format": "int32"
+                },
+                "sub_status_mx_forward": {
+                  "type": "integer",
+                  "title": "MX Forward",
+                  "description": "Validations with the sub-status mx_forward.",
+                  "format": "int32"
+                },
+                "sub_status_alternate": {
+                  "type": "integer",
+                  "title": "Alternate",
+                  "description": "Validations with the sub-status alternate.",
+                  "format": "int32"
+                },
+                "sub_status_blocked": {
+                  "type": "integer",
+                  "title": "Blocked",
+                  "description": "Validations with the sub-status blocked.",
+                  "format": "int32"
+                },
+                "sub_status_allowed": {
+                  "type": "integer",
+                  "title": "Allowed",
+                  "description": "Validations with the sub-status allowed.",
+                  "format": "int32"
+                },
+                "sub_status_accept_all": {
+                  "type": "integer",
+                  "title": "Accept All",
+                  "description": "Validations with the sub-status accept_all.",
+                  "format": "int32"
+                },
+                "start_date": {
+                  "type": "string",
+                  "title": "Start Date",
+                  "description": "The first day of the period, as M/D/YYYY."
+                },
+                "end_date": {
+                  "type": "string",
+                  "title": "End Date",
+                  "description": "The last day of the period, as M/D/YYYY."
+                },
+                "error": {
+                  "type": "string",
+                  "title": "Error",
+                  "description": "Set instead of a result when the API key or a date is invalid."
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed."
+          }
+        }
+      }
+    },
+    "/validate": {
+      "get": {
+        "operationId": "ValidateEmail",
+        "summary": "Validate an email address",
+        "description": "Checks whether an email address is safe to send to and returns its status, sub-status and details about the address. Unknown results do not use a credit.",
+        "x-ms-visibility": "important",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Email",
+            "description": "The email address to check.",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "ip_address",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "x-ms-summary": "IP Address",
+            "description": "The IP address the email signed up from, used to add location fields.",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "timeout",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "x-ms-summary": "Timeout",
+            "description": "How many seconds to wait, from 3 to 60. When it runs out the status is unknown.",
+            "x-ms-visibility": "advanced",
+            "minimum": 3,
+            "maximum": 60,
+            "default": 30
+          },
+          {
+            "name": "activity_data",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "x-ms-summary": "Activity Data",
+            "description": "Whether to add when the address was last active.",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "verify_plus",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "x-ms-summary": "Verify Plus",
+            "description": "Whether to use Verify+ for this request, overriding the account setting.",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "domain_info",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "x-ms-summary": "Domain Information",
+            "description": "Whether to add whether the domain has a website and who registered it.",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "title": "Address",
+                  "description": "The email address that was validated."
+                },
+                "status": {
+                  "type": "string",
+                  "title": "Status",
+                  "description": "The result: valid, invalid, catch-all, unknown, spamtrap, abuse or do_not_mail."
+                },
+                "sub_status": {
+                  "type": "string",
+                  "title": "Sub-status",
+                  "description": "More detail on the status, such as mailbox_not_found or disposable. Empty when there is none."
+                },
+                "account": {
+                  "type": "string",
+                  "title": "Account",
+                  "description": "The part of the address before the @ sign.",
+                  "x-nullable": true
+                },
+                "domain": {
+                  "type": "string",
+                  "title": "Domain",
+                  "description": "The part of the address after the @ sign.",
+                  "x-nullable": true
+                },
+                "did_you_mean": {
+                  "type": "string",
+                  "title": "Did You Mean",
+                  "description": "A suggested correction when the address looks like a typo.",
+                  "x-nullable": true
+                },
+                "domain_age_days": {
+                  "type": "string",
+                  "title": "Domain Age Days",
+                  "description": "The age of the domain in days.",
+                  "x-nullable": true
+                },
+                "active_in_days": {
+                  "type": "string",
+                  "title": "Active In Days",
+                  "description": "With activity data: the address was active within 30, 60, 90, 180, 365 or 365+ days.",
+                  "x-nullable": true
+                },
+                "active_first_seen": {
+                  "type": "string",
+                  "title": "Active First Seen",
+                  "description": "With activity data: the date the address was first seen active, as YYYY-MM-DD.",
+                  "x-nullable": true
+                },
+                "free_email": {
+                  "type": "boolean",
+                  "title": "Free Email",
+                  "description": "Whether the address is at a free email provider."
+                },
+                "mx_found": {
+                  "type": "string",
+                  "title": "MX Found",
+                  "description": "Whether the domain has an MX record, as the text true or false."
+                },
+                "mx_record": {
+                  "type": "string",
+                  "title": "MX Record",
+                  "description": "The domain's preferred MX record.",
+                  "x-nullable": true
+                },
+                "smtp_provider": {
+                  "type": "string",
+                  "title": "SMTP Provider",
+                  "description": "The email provider of the domain.",
+                  "x-nullable": true
+                },
+                "catchall_domain": {
+                  "type": "boolean",
+                  "title": "Catch-All Domain",
+                  "description": "Whether the domain accepts mail for any address.",
+                  "x-nullable": true
+                },
+                "firstname": {
+                  "type": "string",
+                  "title": "First Name",
+                  "description": "The owner's first name, when known.",
+                  "x-nullable": true
+                },
+                "lastname": {
+                  "type": "string",
+                  "title": "Last Name",
+                  "description": "The owner's last name, when known.",
+                  "x-nullable": true
+                },
+                "gender": {
+                  "type": "string",
+                  "title": "Gender",
+                  "description": "The owner's gender, when known.",
+                  "x-nullable": true
+                },
+                "city": {
+                  "type": "string",
+                  "title": "City",
+                  "description": "The city of the IP address, when one was given.",
+                  "x-nullable": true
+                },
+                "region": {
+                  "type": "string",
+                  "title": "Region",
+                  "description": "The region of the IP address, when one was given.",
+                  "x-nullable": true
+                },
+                "zipcode": {
+                  "type": "string",
+                  "title": "Zip Code",
+                  "description": "The zip code of the IP address, when one was given.",
+                  "x-nullable": true
+                },
+                "country": {
+                  "type": "string",
+                  "title": "Country",
+                  "description": "The country of the IP address, when one was given.",
+                  "x-nullable": true
+                },
+                "processed_at": {
+                  "type": "string",
+                  "title": "Processed At",
+                  "description": "When the address was validated, in UTC, as YYYY-MM-DD HH:MM:SS.fff."
+                },
+                "domain_website_exists": {
+                  "type": "string",
+                  "title": "Domain Website Exists",
+                  "description": "With domain information: True, False or unchecked.",
+                  "x-nullable": true
+                },
+                "domain_registrant_company_name": {
+                  "type": "string",
+                  "title": "Domain Registrant Company",
+                  "description": "With domain information: the company that registered the domain.",
+                  "x-nullable": true
+                },
+                "domain_detected_services": {
+                  "type": "object",
+                  "title": "Domain Detected Services",
+                  "description": "With domain information: services and integrations detected on the domain, when any.",
+                  "properties": {
+                    "integrations": {
+                      "type": "array",
+                      "title": "Integrations",
+                      "description": "Integrations detected on the domain.",
+                      "items": {
+                        "$ref": "#/definitions/DetectedService"
+                      }
+                    },
+                    "services": {
+                      "type": "array",
+                      "title": "Services",
+                      "description": "Services detected on the domain.",
+                      "items": {
+                        "$ref": "#/definitions/DetectedService"
+                      }
+                    }
+                  },
+                  "x-nullable": true
+                },
+                "Message": {
+                  "type": "string",
+                  "title": "Message",
+                  "description": "Set instead of a result while a greylist re-check is still running.",
+                  "x-nullable": true
+                },
+                "error": {
+                  "type": "string",
+                  "title": "Error",
+                  "description": "Set instead of a result when the API key is invalid or the account has no credits left.",
+                  "x-nullable": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed."
+          }
+        }
+      }
+    },
+    "/scoring": {
+      "get": {
+        "operationId": "ScoreEmail",
+        "summary": "Get an AI score",
+        "description": "Returns an AI quality score for an email address, based on how the address behaves across the ZeroBounce network.",
+        "x-ms-visibility": "important",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Email",
+            "description": "The email address to check.",
+            "x-ms-visibility": "important"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "title": "Email",
+                  "description": "The email address that was scored."
+                },
+                "score": {
+                  "type": "integer",
+                  "title": "Score",
+                  "description": "The AI score. Higher scores mean a better address.",
+                  "format": "int32"
+                },
+                "error": {
+                  "type": "string",
+                  "title": "Error",
+                  "description": "Set instead of a result when the API key is invalid or the account has no credits left."
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed."
+          }
+        }
+      }
+    },
+    "/activity": {
+      "get": {
+        "operationId": "GetActivityData",
+        "summary": "Get activity data",
+        "description": "Returns whether an email address has been seen active recently, and since when.",
+        "x-ms-visibility": "important",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Email",
+            "description": "The email address to check.",
+            "x-ms-visibility": "important"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "found": {
+                  "type": "boolean",
+                  "title": "Found",
+                  "description": "Whether activity was found for the address."
+                },
+                "active_in_days": {
+                  "type": "string",
+                  "title": "Active In Days",
+                  "description": "The address was active within 30, 60, 90, 180, 365 or 365+ days. Empty when not found.",
+                  "x-nullable": true
+                },
+                "active_first_seen": {
+                  "type": "string",
+                  "title": "Active First Seen",
+                  "description": "The date the address was first seen active, as YYYY-MM-DD. Empty when not found.",
+                  "x-nullable": true
+                },
+                "error": {
+                  "type": "string",
+                  "title": "Error",
+                  "description": "Set instead of a result when the API key is invalid or the account has no credits left."
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed."
+          }
+        }
+      }
+    },
+    "/guessformat": {
+      "get": {
+        "operationId": "FindEmail",
+        "summary": "Find an email address or domain format",
+        "description": "With a person's name and a domain or company, finds their email address. With only a domain or company, returns the address formats used there. A successful search uses 20 credits or one subscription query.",
+        "x-ms-visibility": "important",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "x-ms-summary": "Domain",
+            "description": "The email domain, such as example.com. Give this or the company name.",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "company_name",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "x-ms-summary": "Company Name",
+            "description": "The company name. Give this or the domain.",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "first_name",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "x-ms-summary": "First Name",
+            "description": "The person's first name. Leave the names empty to get the domain's formats.",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "middle_name",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "x-ms-summary": "Middle Name",
+            "description": "The person's middle name.",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "last_name",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "x-ms-summary": "Last Name",
+            "description": "The person's last name.",
+            "x-ms-visibility": "important"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "title": "Email",
+                  "description": "The email address found, when names were given.",
+                  "x-nullable": true
+                },
+                "email_confidence": {
+                  "type": "string",
+                  "title": "Email Confidence",
+                  "description": "How confident the result is: high, medium, low, unknown or undetermined.",
+                  "x-nullable": true
+                },
+                "domain": {
+                  "type": "string",
+                  "title": "Domain",
+                  "description": "The domain searched.",
+                  "x-nullable": true
+                },
+                "company_name": {
+                  "type": "string",
+                  "title": "Company Name",
+                  "description": "The company that owns the domain.",
+                  "x-nullable": true
+                },
+                "format": {
+                  "type": "string",
+                  "title": "Format",
+                  "description": "The domain's most likely address format, such as first.last.",
+                  "x-nullable": true
+                },
+                "confidence": {
+                  "type": "string",
+                  "title": "Confidence",
+                  "description": "How confident the format is: high, medium, low, unknown or undetermined.",
+                  "x-nullable": true
+                },
+                "did_you_mean": {
+                  "type": "string",
+                  "title": "Did You Mean",
+                  "description": "A suggested domain when the one given looks like a typo.",
+                  "x-nullable": true
+                },
+                "failure_reason": {
+                  "type": "string",
+                  "title": "Failure Reason",
+                  "description": "Why nothing was found, such as NO_DATA_FOR_THIS_DOMAIN. Empty on success.",
+                  "x-nullable": true
+                },
+                "other_domain_formats": {
+                  "type": "array",
+                  "title": "Other Domain Formats",
+                  "description": "Other address formats used at the domain.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "format": {
+                        "type": "string",
+                        "title": "Format",
+                        "description": "An address format, such as first_last."
+                      },
+                      "confidence": {
+                        "type": "string",
+                        "title": "Confidence",
+                        "description": "How confident the format is: high, medium, low, unknown or undetermined."
+                      }
+                    }
+                  }
+                },
+                "Message": {
+                  "type": "string",
+                  "title": "Message",
+                  "description": "Set instead of a result when the API key is invalid or the account has no credits left.",
+                  "x-nullable": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed."
+          }
+        }
+      }
+    },
+    "/filters/list": {
+      "get": {
+        "operationId": "ListFilters",
+        "summary": "List filter rules",
+        "description": "Returns the account's allow and block rules, which change validation results for matching addresses.",
+        "x-ms-visibility": "advanced",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "type": "string",
+                    "title": "Rule",
+                    "description": "allow or block."
+                  },
+                  "target": {
+                    "type": "string",
+                    "title": "Target",
+                    "description": "What the rule matches: email, domain, mx or tld."
+                  },
+                  "value": {
+                    "type": "string",
+                    "title": "Value",
+                    "description": "The email address, domain, MX record or top-level domain the rule matches."
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed."
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "DetectedService": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "description": "The service name."
+        },
+        "key": {
+          "type": "string",
+          "title": "Key",
+          "description": "The service identifier."
+        },
+        "category": {
+          "type": "string",
+          "title": "Category",
+          "description": "The kind of service."
+        }
+      }
+    }
+  },
+  "parameters": {},
+  "responses": {},
+  "securityDefinitions": {
+    "api_key": {
+      "type": "apiKey",
+      "in": "query",
+      "name": "api_key"
+    }
+  },
+  "security": [
+    {
+      "api_key": []
+    }
+  ],
+  "tags": [],
+  "x-ms-connector-metadata": [
+    {
+      "propertyName": "Website",
+      "propertyValue": "https://www.zerobounce.net/"
+    },
+    {
+      "propertyName": "Privacy policy",
+      "propertyValue": "https://www.zerobounce.net/privacy-policy"
+    },
+    {
+      "propertyName": "Categories",
+      "propertyValue": "Data;Marketing;Sales and CRM"
+    }
+  ]
+}
