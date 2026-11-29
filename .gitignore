@@ -1,0 +1,12 @@
+# Working notes and downloaded sources used to build the spec
+/sources/
+
+# Local secrets
+.env
+.env.*
+
+# Tooling
+node_modules/
+
+# macOS
+.DS_Store

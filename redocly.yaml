@@ -1,0 +1,5 @@
+extends:
+  - recommended
+rules:
+  # The list evaluator paths end in a slash on the live API (docs and SDKs agree).
+  no-path-trailing-slash: off
