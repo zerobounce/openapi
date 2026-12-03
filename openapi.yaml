@@ -184,6 +184,7 @@ paths:
         - $ref: '#/components/parameters/ActivityData'
         - $ref: '#/components/parameters/VerifyPlus'
         - $ref: '#/components/parameters/DomainInfo'
+        - $ref: '#/components/parameters/Await'
         - $ref: '#/components/parameters/GreylistProcessing'
         - $ref: '#/components/parameters/CallbackUrl'
       responses:
@@ -2171,7 +2172,13 @@ components:
     DomainInfo:
       name: domain_info
       in: query
-      description: Add website and WHOIS fields (`domain_website_exists`, `domain_registrant_company_name`).
+      description: Add website and WHOIS fields (`domain_website_exists`, `domain_registrant_company_name`, `domain_detected_services`).
+      schema:
+        type: boolean
+    Await:
+      name: await
+      in: query
+      description: Only with `domain_info=true`. Waits for the domain checks to finish, which can add up to about 30 seconds. Keep the HTTP timeout at 60 seconds or more.
       schema:
         type: boolean
     GreylistProcessing:
@@ -2701,6 +2708,9 @@ components:
           type: boolean
         domain_info:
           type: boolean
+        await:
+          type: boolean
+          description: Only with `domain_info=true`. Waits for the domain checks, which can add up to about 30 seconds.
         greylist_processing:
           type: boolean
         callback_url:
@@ -2940,10 +2950,10 @@ components:
           example: '2026-06-18 07:05:00.033'
         domain_website_exists:
           type: string
-          description: 'With `domain_info`: `True`, `False` or `unchecked`.'
+          description: 'With `domain_info`: `true`, `false` or `unchecked`.'
         domain_registrant_company_name:
           type: string
-          description: 'With `domain_info`: the company, `Registrant info not found` or `unchecked`.'
+          description: 'With `domain_info`: the company, `not_found` or `unchecked`.'
         domain_detected_services:
           type: object
           nullable: true

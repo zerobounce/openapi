@@ -376,7 +376,16 @@
             "required": false,
             "type": "boolean",
             "x-ms-summary": "Domain Information",
-            "description": "Whether to add whether the domain has a website and who registered it.",
+            "description": "Whether to add whether the domain has a website, who registered it, and which services and integrations it uses.",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "await",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "x-ms-summary": "Await Domain Information",
+            "description": "Only with domain information. Whether to wait for the domain checks, which can add up to about 30 seconds.",
             "x-ms-visibility": "advanced"
           }
         ],
@@ -515,13 +524,13 @@
                 "domain_website_exists": {
                   "type": "string",
                   "title": "Domain Website Exists",
-                  "description": "With domain information: True, False or unchecked.",
+                  "description": "With domain information: true, false or unchecked.",
                   "x-nullable": true
                 },
                 "domain_registrant_company_name": {
                   "type": "string",
                   "title": "Domain Registrant Company",
-                  "description": "With domain information: the company that registered the domain.",
+                  "description": "With domain information: the company that registered the domain, not_found or unchecked.",
                   "x-nullable": true
                 },
                 "domain_detected_services": {

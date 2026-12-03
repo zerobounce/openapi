@@ -74,8 +74,8 @@ VALIDATE_RESULT = {
         "zipcode": s("Zip Code", "The zip code of the IP address, when one was given."),
         "country": s("Country", "The country of the IP address, when one was given."),
         "processed_at": s("Processed At", "When the address was validated, in UTC, as YYYY-MM-DD HH:MM:SS.fff."),
-        "domain_website_exists": s("Domain Website Exists", "With domain information: True, False or unchecked."),
-        "domain_registrant_company_name": s("Domain Registrant Company", "With domain information: the company that registered the domain."),
+        "domain_website_exists": s("Domain Website Exists", "With domain information: true, false or unchecked."),
+        "domain_registrant_company_name": s("Domain Registrant Company", "With domain information: the company that registered the domain, not_found or unchecked."),
         "domain_detected_services": {
             "type": "object",
             "title": "Domain Detected Services",
@@ -256,7 +256,8 @@ paths = {
                 qparam("timeout", "Timeout", "How many seconds to wait, from 3 to 60. When it runs out the status is unknown.", kind="integer", visibility="advanced", minimum=3, maximum=60, default=30),
                 qparam("activity_data", "Activity Data", "Whether to add when the address was last active.", kind="boolean", visibility="advanced"),
                 qparam("verify_plus", "Verify Plus", "Whether to use Verify+ for this request, overriding the account setting.", kind="boolean", visibility="advanced"),
-                qparam("domain_info", "Domain Information", "Whether to add whether the domain has a website and who registered it.", kind="boolean", visibility="advanced"),
+                qparam("domain_info", "Domain Information", "Whether to add whether the domain has a website, who registered it, and which services and integrations it uses.", kind="boolean", visibility="advanced"),
+                qparam("await", "Await Domain Information", "Only with domain information. Whether to wait for the domain checks, which can add up to about 30 seconds.", kind="boolean", visibility="advanced"),
             ],
             VALIDATE_RESULT,
         )
