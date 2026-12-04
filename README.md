@@ -54,16 +54,6 @@ The ZeroBounce API is not uniform, and the spec says so rather than smoothing it
   the string `"true"`/`"false"`, `processed_at` is `YYYY-MM-DD HH:MM:SS.fff` rather than ISO 8601,
   and the list evaluator paths end in a slash.
 
-## Power Platform connector
-
-[`power-platform/`](power-platform) holds a Swagger 2.0 connector for Power Automate, Power Apps,
-Logic Apps and Copilot Studio, in the layout Microsoft's
-[connector repository](https://github.com/microsoft/PowerPlatformConnectors) uses:
-`apiDefinition.swagger.json`, `apiProperties.json` and `readme.md`. It covers the seven main-host
-operations that accept the key as a query parameter (credits, usage, validate, AI score, activity
-data, email finder and domain search, and listing filters); its readme explains what is left out
-and why. Edit `power-platform/build.py` and run it to regenerate the JSON; CI checks they match.
-
 ## How it was checked
 
 - Built from the public [API documentation](https://www.zerobounce.net/docs/), the
